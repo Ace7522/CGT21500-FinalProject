@@ -54,6 +54,8 @@ public:
 
     /**
      * @brief Returns the current game state.
+     * 
+     * @returns The current game state.
      */
     State getState() const
     {
