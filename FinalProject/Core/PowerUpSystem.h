@@ -6,8 +6,8 @@
 #include <random>
 #include <SFML/Graphics.hpp>
 #include <SFPhysics.h>
-#include "../Game/PowerUp.h"
 #include "GameFlags.h"
+#include "../Game/PowerUp.h"
 
 using namespace sf;
 using namespace sfp;
@@ -125,6 +125,19 @@ private:
      */
     void updatePowerUps(long deltaMS)
     {
+        /**
+         * &= ~ Clears a specific bit, whether it was previously on or off
+         *
+         * Conceptually:
+         * activePowerUps is 0b00000011 and PowerUpTypes::SPEED is 0b00000001
+         *
+         * ~ inverts every bit in the mask: ~0b00000001 becomes 0b11111110.
+         * &= compares each bit pair and keeps a 1 only if both bits are 1, otherwise it puts a 0
+         *
+         * Result:
+         * 0b00000011 & 0b11111110 = 0b00000010
+         * The 1s in 0b11111110 preserve the original bits, while the 0 forces the SPEED bit off
+         */
         if (speedPowerUpDuration > 0)
         {
             speedPowerUpDuration -= deltaMS;

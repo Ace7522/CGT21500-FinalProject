@@ -137,14 +137,14 @@ private:
         float startX = windowSize.x / 2.0f -  ((COLUMNS - 1) * SPACING_X) / 2.0f + enemyWidth / 2.0f - 150.0f;
         float startY = 450.0f;
 
-        // Reserve space for all 55 enemies
+        // Reserve space for all 55 enemies, important to avoid reference issues with the textures
         enemies.reserve(ROWS * COLUMNS);
 
         for (int row = 0; row < ROWS; row++)
         {
             for (int col = 0; col < COLUMNS; col++)
             {
-                // Put a new enemy directly inside the vector, important to avoid reference issues with the textures
+                // Put a new enemy directly inside the vector to avoid making a copy
                 if (row == 0) enemies.emplace_back(EnemyType::SQUID, row, col);
                 else if (row == 1 || row == 2) enemies.emplace_back(EnemyType::CRAB, row, col);
                 else if (row == 3 || row == 4) enemies.emplace_back(EnemyType::OCTOPUS, row, col);
