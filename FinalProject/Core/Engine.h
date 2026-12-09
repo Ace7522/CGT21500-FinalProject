@@ -60,6 +60,8 @@ public:
 private:
     /**
      * @brief Checks whether the game has been won or lost.
+     * 
+     * @returns The current game state.
      */
     State checkGameState()
     {
