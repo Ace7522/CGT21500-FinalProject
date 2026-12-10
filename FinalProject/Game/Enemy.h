@@ -213,6 +213,8 @@ public:
 
     /**
      * @brief Updates the enemy.
+     * 
+     * @param deltaMS The elapsed time in milliseconds.
      */
     void update(long deltaMS)
     {
