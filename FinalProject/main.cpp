@@ -11,7 +11,7 @@ int main()
     RenderWindow window(
         VideoMode(1556, 2048), 
         "Final Project: Space Invaders", 
-        Style::Titlebar | Style::Close
+        Style::Titlebar | Style::Resize | Style::Close
     );
     World world(Vector2f(0, 0));
 
@@ -22,6 +22,8 @@ int main()
 
     // Initialize the game
     Engine engine(window, world);
+    window.setSize(Vector2u(270, 948));
+    window.setPosition(Vector2i(40, 40));
 
     // Render while the window is open
     while (window.isOpen())
